@@ -11,6 +11,7 @@ add_executable(SudokuGame
     src/main.cpp
     src/Board.cpp
     src/Button.cpp
+    src/Solver.cpp
 )
 
 target_link_libraries(SudokuGame PRIVATE

@@ -40,3 +40,8 @@ bool Button::isClicked(sf::Vector2f mousePos)
 {
     return shape.getGlobalBounds().contains(mousePos);
 }
+
+bool Button::isHovered(sf::Vector2f mousePos)
+{
+    return shape.getGlobalBounds().contains(mousePos);
+}

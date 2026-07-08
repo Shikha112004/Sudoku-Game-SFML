@@ -16,6 +16,8 @@ public:
 
     bool isClicked(sf::Vector2f mousePos);
 
+    bool isHovered(sf::Vector2f mousePos);
+
 private:
     sf::RectangleShape shape;
     sf::Text label;

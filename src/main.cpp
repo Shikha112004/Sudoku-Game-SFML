@@ -7,6 +7,8 @@
 #include "Button.h"
 #include <stdexcept>
 
+#include "Solver.h"
+
 int main()
 {
     sf::RenderWindow window(
@@ -14,6 +16,7 @@ int main()
         "Sudoku Game");
 
     Board board;
+    Solver solver;
 
     sf::Font font;
 
@@ -43,9 +46,20 @@ int main()
                 if (mousePressed->button ==
                     sf::Mouse::Button::Left)
                 {
-                    board.selectCell(
-                        mousePressed->position.x,
-                        mousePressed->position.y);
+                    sf::Vector2f mousePos(
+                        static_cast<float>(mousePressed->position.x),
+                        static_cast<float>(mousePressed->position.y));
+
+                    if (solveButton.isClicked(mousePos))
+                    {
+                        solver.solve(board);
+                    }
+                    else
+                    {
+                        board.selectCell(
+                            mousePressed->position.x,
+                            mousePressed->position.y);
+                    }
                 }
             }
             // keyboard
@@ -67,11 +81,6 @@ int main()
                     keyPressed->code == sf::Keyboard::Key::Delete)
                 {
                     board.clearCell();
-                }
-
-                if (keyPressed->code == sf::Keyboard::Key::S)
-                {
-                    board.solveSudoku();
                 }
             }
         }

@@ -248,3 +248,32 @@ bool Board::findEmptyCell(int &row, int &col)
 
     return false;
 }
+
+int Board::getCell(int row, int col) const
+{
+    return grid[row][col];
+}
+
+void Board::setCell(int row, int col, int value)
+{
+    grid[row][col] = value;
+}
+
+void Board::copyGrid(int destination[9][9]) const
+{
+    for (int i = 0; i < 9; i++)
+    {
+        for (int j = 0; j < 9; j++)
+        {
+            destination[i][j] = grid[i][j];
+        }
+    }
+}
+
+void Board::revealHint(int row, int col, int value)
+{
+    if (!fixed[row][col])
+    {
+        grid[row][col] = value;
+    }
+}

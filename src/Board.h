@@ -21,6 +21,14 @@ public:
 
     bool findEmptyCell(int &row, int &col);
 
+    int getCell(int row, int col) const;
+
+    void setCell(int row, int col, int value);
+
+    void copyGrid(int destination[9][9]) const;
+
+    void revealHint(int row, int col, int value);
+
 private:
     float startX = 100.f;
     float startY = 50.f;

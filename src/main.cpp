@@ -4,6 +4,9 @@
 
 #include "Board.h"
 
+#include "Button.h"
+#include <stdexcept>
+
 int main()
 {
     sf::RenderWindow window(
@@ -11,6 +14,19 @@ int main()
         "Sudoku Game");
 
     Board board;
+
+    sf::Font font;
+
+    if (!font.openFromFile("../assets/fonts/Roboto_Condensed-Bold.ttf"))
+    {
+        throw std::runtime_error("Failed to load button font!");
+    }
+
+    Button solveButton(
+        {160.f, 50.f},
+        {680.f, 120.f},
+        font,
+        "Solve");
 
     while (window.isOpen())
     {
@@ -63,6 +79,8 @@ int main()
         window.clear(sf::Color(245, 245, 245));
 
         board.draw(window);
+
+        solveButton.draw(window);
 
         window.display();
     }

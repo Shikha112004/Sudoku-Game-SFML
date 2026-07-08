@@ -10,6 +10,7 @@ find_package(SFML 3 REQUIRED COMPONENTS Graphics Window System)
 add_executable(SudokuGame
     src/main.cpp
     src/Board.cpp
+    src/Button.cpp
 )
 
 target_link_libraries(SudokuGame PRIVATE

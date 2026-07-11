@@ -1,18 +1,15 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
-#include <iostream>
-
-#include "Board.h"
-
-#include "Button.h"
 #include <stdexcept>
 
+#include "Board.h"
+#include "Button.h"
 #include "Solver.h"
 
 int main()
 {
     sf::RenderWindow window(
-        sf::VideoMode({900, 700}),
+        sf::VideoMode({1000, 750}),
         "Sudoku Game");
 
     Board board;
@@ -30,6 +27,41 @@ int main()
         {680.f, 120.f},
         font,
         "Solve");
+
+    Button hintButton(
+        {160.f, 50.f},
+        {680.f, 190.f},
+        font,
+        "Hint");
+
+    Button resetButton(
+        {160.f, 50.f},
+        {680.f, 260.f},
+        font,
+        "Reset");
+
+    Button newGameButton(
+        {160.f, 50.f},
+        {680.f, 330.f},
+        font,
+        "New Game");
+    Button easyButton(
+        {160.f, 50.f},
+        {680.f, 400.f},
+        font,
+        "Easy");
+
+    Button mediumButton(
+        {160.f, 50.f},
+        {680.f, 470.f},
+        font,
+        "Medium");
+
+    Button hardButton(
+        {160.f, 50.f},
+        {680.f, 540.f},
+        font,
+        "Hard");
 
     while (window.isOpen())
     {
@@ -54,6 +86,32 @@ int main()
                     {
                         solver.solve(board);
                     }
+                    else if (hintButton.isClicked(mousePos))
+                    {
+                        board.giveHint();
+                    }
+                    else if (resetButton.isClicked(mousePos))
+                    {
+                        board.resetBoard();
+                    }
+                    else if (newGameButton.isClicked(mousePos))
+                    {
+                        board.newGame();
+                    }
+                    else if (easyButton.isClicked(mousePos))
+                    {
+                        board.setDifficulty(Difficulty::Easy);
+                    }
+
+                    else if (mediumButton.isClicked(mousePos))
+                    {
+                        board.setDifficulty(Difficulty::Medium);
+                    }
+
+                    else if (hardButton.isClicked(mousePos))
+                    {
+                        board.setDifficulty(Difficulty::Hard);
+                    }
                     else
                     {
                         board.selectCell(
@@ -61,6 +119,22 @@ int main()
                             mousePressed->position.y);
                     }
                 }
+            }
+            if (const auto *mouseMoved =
+                    event->getIf<sf::Event::MouseMoved>())
+            {
+                sf::Vector2f mousePos(
+                    static_cast<float>(mouseMoved->position.x),
+                    static_cast<float>(mouseMoved->position.y));
+
+                solveButton.update(mousePos);
+                hintButton.update(mousePos);
+                resetButton.update(mousePos);
+                newGameButton.update(mousePos);
+
+                easyButton.update(mousePos);
+                mediumButton.update(mousePos);
+                hardButton.update(mousePos);
             }
             // keyboard
             if (const auto *textEntered =
@@ -90,6 +164,14 @@ int main()
         board.draw(window);
 
         solveButton.draw(window);
+        hintButton.draw(window);
+        resetButton.draw(window);
+        newGameButton.draw(window);
+        easyButton.draw(window);
+
+        mediumButton.draw(window);
+
+        hardButton.draw(window);
 
         window.display();
     }
